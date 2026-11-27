@@ -3,3 +3,4 @@
 tools/.venv/
 deploy/
 .claude/
+node_modules/

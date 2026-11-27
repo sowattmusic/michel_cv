@@ -961,6 +961,19 @@ tools/.venv/bin/python tools/make_contact.py</pre>
   <p>PDF téléversé d'abord, puis la page d'accueil.</p>
 </section>
 
+<section>
+  <h2><span class="num">56</span>CV sans mention de disponibilité</h2>
+  <p><b>Demande de Michel :</b> enlever de tous les CV le badge rouge du haut qui indiquait la disponibilité et le taux d'activité, puis mettre à jour le CV téléchargeable du site.</p>
+  <ul>
+    <li>Badge retiré des CV assistant administratif et assistant de direction (« Disponible de suite · 80 % ») et des deux CV chef de projet (« Disponible · poste, mandat ou mission »). Le badge « Live · Broadcast · Studio » des CV ingénieur du son et directeur technique reste.</li>
+    <li><code>site/assets/CV_Michel_Gallone.pdf</code> remplacé par le nouveau <code>renders/CV/chefdeprojet_photo/CV_Michel_Gallone_chefdeprojet_photo.pdf</code>.</li>
+    <li>Accueil français et anglais : le bouton du CV pointe vers <code>CV_Michel_Gallone.pdf?v=4</code>.</li>
+    <li>Chaque CV a désormais aussi une version Word, produite par <code>tools/make_cv_docx.py</code>.</li>
+  </ul>
+  <h3>Mise en ligne</h3>
+  <p>Pages en ligne comparées au dépôt avant l'envoi (identiques), puis PDF téléversé d'abord, ensuite <code>fr/index.html</code> et <code>en/index.html</code>. Vérifié en ligne : les deux pages pointent vers <code>?v=4</code> et le PDF servi est identique au nouveau CV.</p>
+</section>
+
 <section class="saut">
   <h2>Annexe · La page complète (version actuelle)</h2>
   <div class="duo">

@@ -6,7 +6,7 @@ Le CV de Michel Gallone : directeur technique audiovisuel, réalisateur TV & rad
 
 | Chemin | Description |
 | --- | --- |
-| `renders/CV/<métier>/` | Une variante du CV par métier : source HTML + PDF |
+| `renders/CV/<métier>/` | Une variante du CV par métier : source HTML, PDF et Word |
 | `renders/lettres_postulations/<employeur>/` | Une lettre de motivation par candidature : HTML, PDF et Word |
 | `renders/CV/ingeson/CV_Michel_Gallone_ingeson.pdf` | CV ingénieur du son / directeur technique, 2 pages A4 |
 | `renders/CV/ingeson/CV_Michel_Gallone_ingeson.html` | Source de ce CV (HTML/CSS) |
@@ -15,6 +15,8 @@ Le CV de Michel Gallone : directeur technique audiovisuel, réalisateur TV & rad
 | `renders/CV/chefdeprojet/` | CV orienté chef de projet (sans photo) : M Le Media, Sully Sound et Digital Media Partners réécrits côté management |
 | `renders/CV/chefdeprojet_photo/` | Même CV chef de projet, avec le portrait en fondu dans l'en-tête |
 | `renders/CV/assistantadmin_photo/` | CV assistant administratif, tiré du CV chef de projet : expériences réécrites côté secrétariat et administration, nouveau portrait (`portrait.jpg`, recadré de `sources/photos/Michel_01.jpg`) |
+| `renders/lettres_postulations/lettre_polcant/` | Lettre de motivation pour le poste de secrétaire d'unité à 40 % au Centre de gendarmerie mobile, Police cantonale vaudoise (offre État de Vaud n° 6194) : HTML, PDF, Word |
+| `renders/lettres_postulations/lettre_sagefi/` | Lettre de motivation pour le poste d'assistant de direction à 60 % au SAGEFI, État de Vaud (offre n° 6221) : HTML, PDF, Word |
 | `renders/lettres_postulations/lettre_orp_echallens/` | Lettre de motivation pour le poste d'assistant administratif à 80 % chez Pierre Mivelaz Electricité SA, Poliez-Pittet (annonce Job-Room réf. 00002548673) ; lettre adressée à l'ORP d'Echallens, qui mène la présélection : HTML, PDF, Word |
 | `renders/lettres_postulations/lettre_dorier/` | Lettre de motivation pour le poste de technicien audiovisuel, spécialiste son, chez Dorier Group, Genève (adressée aux RH à Satigny) ; profil technique son, avec le CV ingénieur du son : HTML, PDF, Word |
 | `renders/lettres_postulations/lettre_arsenic/` | Lettre de motivation pour le poste de directeur·rice·x technique à l'Arsenic, Lausanne (HTML + PDF, même charte que les CV, et version Word `.docx` modifiable) |
@@ -37,3 +39,13 @@ Depuis le sous-dossier de la variante (ex. `renders/CV/ingeson`) :
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=CV_Michel_Gallone_ingeson.pdf "file://$PWD/CV_Michel_Gallone_ingeson.html"
 ```
+
+## Régénérer les versions Word des CV
+
+Depuis la racine du dépôt (prérequis : `pip install python-docx beautifulsoup4 pillow`) :
+
+```bash
+python3 tools/make_cv_docx.py
+```
+
+Le script lit chaque `CV_*.html` de `renders/CV/` et écrit le `.docx` à côté (même mise en page, police Arial).
